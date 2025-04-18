@@ -1,6 +1,6 @@
 ## 1  Edit **default.cnf** on Windows
 
-Modify the icluded example **`default.cnf`** or use the included template below (values in \<angle‑brackets\> are site‑specific):
+Modify the example **`default.cnf`** below:
 
 ```ini
 [ req ]
@@ -14,20 +14,22 @@ req_extensions     = v3_req
 [ req_distinguished_name ]
 C  = US
 ST = Washington
-L  = <Your-City>               # e.g. Your City
-O  = <Your-College>            # e.g. Your College
+L  = Aberdeen
+O  = Grays Harbor College
 OU = IT Department
-CN = <primary‑FQDN>            # e.g. smc.<site>.osn.wa.gov
+CN = smc.ghc.osn.wa.gov
 
 [ v3_req ]
-keyUsage         = critical, digitalSignature, keyEncipherment
+keyUsage = critical, digitalSignature, keyEncipherment
 extendedKeyUsage = serverAuth
-subjectAltName   = @alt_names
+subjectAltName = @alt_names
 
 [ alt_names ]
-DNS.1 = <primary‑FQDN>         # smc.<site>.osn.wa.gov
-DNS.2 = <secondary‑FQDN>       # canvas.<site>.osn.wa.gov
-DNS.3 = …
+DNS.1 = smc.ghc.osn.wa.gov
+DNS.2 = canvas.ghc.osn.wa.gov
+DNS.3 = gateway.ghc.osn.wa.gov
+DNS.4 = mathman.ghc.osn.wa.gov
+DNS.5 = ghc.osn.wa.gov
 ```
 
 Save as **`default.cnf`**.
