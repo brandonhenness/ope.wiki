@@ -1,5 +1,3 @@
-# OSN - OPE SSL Certificate
-
 ## 1  Edit **default.cnf** on Windows
 
 Modify the icluded example **`default.cnf`** or use the included template below (values in \<angle‑brackets\> are site‑specific):
