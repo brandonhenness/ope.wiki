@@ -1,3 +1,5 @@
+# OSN - OPE SSL Certificate
+
 ## 1  Edit **default.cnf** on Windows
 
 Modify the icluded example **`default.cnf`** or use the included template below (values in \<angle‑brackets\> are site‑specific):
@@ -125,21 +127,3 @@ docker-compose down
   ```
 
 If the browser shows a padlock (or `s_client` prints a verified chain), the certificate is correctly deployed.
-
----
-
-### Quick command cheat‑sheet (Linux side)
-
-```bash
-# Copy default.cnf & signed cert into /home/ope first
-
-cd /home/ope
-openssl genrsa -out default.key 2048
-openssl req -new -key default.key -out default.csr -config default.cnf
-# ---- send CSR, receive default.cer ----
-openssl x509 -in default.cer -inform DER -out default.crt -outform PEM
-sudo mv default.key default.crt /ope/volumes/gateway/certs/
-cd /ope/docker_build_files
-docker-compose down
-./up.sh
-```
